@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./dexter-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dexter</title>
+    <!-- The launch mark (src/lib/boot.ts). Plain CSS because it paints before
+         any script or stylesheet from the bundle has loaded. -->
+    <style>
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: grid;
+        place-items: center;
+        background: #0a0a0a;
+        transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #boot.boot-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* The windows draw their caption buttons over the top-right corner and
+         leave dragging to the page; 138px keeps those buttons clickable. */
+      #boot-drag {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 138px;
+        height: 32px;
+        -webkit-app-region: drag;
+      }
+      /* 84x72 puts each 20-unit block of the mark on exactly 12px, so it stays
+         crisp at 100/125/150% scaling. */
+      #boot-mark {
+        display: block;
+        width: 84px;
+        height: 72px;
+        animation: dx-boot-breathe 2.4s ease-in-out infinite;
+        transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #boot.boot-out #boot-mark {
+        transform: scale(1.04);
+      }
+      #boot-status {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(50% + 60px);
+        display: flex;
+        justify-content: center;
+      }
+      @keyframes dx-boot-breathe {
+        0%,
+        100% {
+          opacity: 0.55;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-mark {
+          animation: none;
+          opacity: 0.9;
+        }
+        #boot,
+        #boot-mark {
+          transition-duration: 1ms;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-16OfHO3U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LnKXZQxy.css">
+  </head>
+  <body style="margin: 0; background: #0a0a0a">
+    <!--
+      THESIS: Dexter's config surfaces are one continuous rundown sheet, not a
+      grid of cards. Refuses the dark-SaaS settings page it replaces.
+      OWN-WORLD: TV gallery run-of-show. Hairline rules on #0E0F12, no card
+      borders, violet #B892FF as the only saturated mark, Golos Text for text,
+      Cousine kept for command syntax and figures only.
+      STORY: The streamer reads down one sheet, sees which rules are live, and
+      edits a rule in place where it sits.
+      FIRST VIEWPORT: Title and one positive master switch; below it a single
+      sheet whose top edge carries the three features as binder dividers.
+      Inside, sections are rule-lines not boxes and every row runs the same
+      grammar: WHEN, WHAT DEXTER DOES, LIMIT, STATE at the right edge.
+      FORM: The Rundown, candidate 1 of 7 on the ordered list; seed affaa727
+      (roll assigned 6, user took the pick). Purple pinned by the user.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with
+      the finish review, the verdict, DESIGN.md, and every shipping raster
+      carrying its provenance
+    -->
+    <div id="root"></div>
+    <!-- The launch mark. Outside #root on purpose: React clears #root on its
+         first render, and this has to outlive that — it stays up, the same
+         element, until the app has a real screen under it (BootLayer.tsx takes
+         it down). Inline SVG, not an image file, so it is in the window's very first
+         frame rather than one image fetch later. Cloned from a template so the
+         transparent orb window never gets it, not even for one frame. -->
+    <template id="boot-template">
+      <div id="boot" aria-busy="true">
+        <div id="boot-drag"></div>
+        <svg id="boot-mark" viewBox="0 0 140 120" fill="none" shape-rendering="crispEdges" role="img" aria-label="Dexter">
+          <path d="M20 0H40V20H20V0Z" fill="white" />
+          <path d="M40 20H60V40H40V20Z" fill="white" />
+          <path d="M0 20H20V40H0V20Z" fill="white" />
+          <path d="M100 0H120V20H100V0Z" fill="white" />
+          <path d="M120 20H140V40H120V20Z" fill="white" />
+          <path d="M80 20H100V40H80V20Z" fill="white" />
+          <path d="M20 80H40V100H20V80Z" fill="white" />
+          <path d="M40 80H100V100H40V80Z" fill="white" />
+          <path d="M100 80H120V100H100V80Z" fill="white" />
+          <path d="M40 100H100V120H40V100Z" fill="white" />
+          <path d="M60 100H80V120H60V100Z" fill="#9850C2" />
+        </svg>
+        <div id="boot-status" aria-live="polite"></div>
+      </div>
+    </template>
+    <script>
+      // The transparent windows (the floating widget, the notch, the pointer, the game, the
+      // dropped gun) get no launch mark and no dark body: either would show as a dark
+      // rectangle floating over the desktop before React had painted anything.
+      var __win = new URLSearchParams(location.search).get("win");
+      if (__win === "orb" || __win === "notch" || __win === "pointer" || __win === "game" || __win === "gun") {
+        document.body.style.background = "transparent";
+      } else {
+        document.body.appendChild(document.getElementById("boot-template").content.cloneNode(true));
+      }
+    </script>
+  </body>
+</html>

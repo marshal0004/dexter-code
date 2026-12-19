@@ -1,0 +1,17 @@
+{
+  "name": "moderai-desktopapp",
+  "productName": "Dexter",
+  "private": true,
+  "version": "3.5.7",
+  "description": "Dexter — AI voice assistant for streamers",
+  "author": "Dexter",
+  "type": "module",
+  "dependencies": {
+    "bufferutil": "^4.1.0",
+    "koffi": "^3.0.2",
+    "pngjs": "5.0.0",
+    "uiohook-napi": "^1.5.5",
+    "utf-8-validate": "^6.0.6"
+  },
+  "main": "dist-electron/main.js"
+}
